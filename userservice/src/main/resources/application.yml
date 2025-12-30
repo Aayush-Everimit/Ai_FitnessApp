@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: userservice
+  datasource:
+    # URL, username, and password for PostgreSQL connection pool (HikariCP by default)
+    url: jdbc:postgresql://localhost:5432/fitness_user_db
+    username: postgres
+    password: Aayush@2006
+  jpa:
+    hibernate:
+      # Automatically update the database schema based on entities
+      ddl-auto: update
+    properties:
+      hibernate:
+        # Explicitly setting the PostgreSQL dialect
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  web:
+    error:
+      # Expose binding errors and message in the response for debugging/development
+      include-binding-errors: always
+      include-message: always
+
+server:
+  # Sets the port for the User Service web server (Tomcat/Jetty)
+  port: 8080
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
